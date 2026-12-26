@@ -1,14 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useOptimistic, useRef, useTransition } from "react";
 import { REVIEW_FILTERS, REVIEW_SORTS, type ReviewFilter, type ReviewSort } from "@/domain/reviews/review-query";
 import { toPersianDigits } from "@/lib/format";
+import { reviewsHref } from "@/lib/review-urls";
 import { ChevronDownIcon, ImageIcon } from "@/ui/common/icons";
-import { FILTER_LABELS, SORT_LABELS, reviewsHref } from "./labels";
+import { FILTER_LABELS, SORT_LABELS } from "./labels";
 
 interface ReviewToolbarProps {
+  stayId: string;
   filter: ReviewFilter;
   sort: ReviewSort;
   /** Reviews that match the current filter, shown beside the sort menu on narrow screens. */
@@ -18,9 +20,8 @@ interface ReviewToolbarProps {
 // Matches Tailwind's lg breakpoint, where the summary moves beside the list.
 const SINGLE_COLUMN = "(max-width: 1023.98px)";
 
-export function ReviewToolbar({ filter, sort, total }: ReviewToolbarProps) {
+export function ReviewToolbar({ stayId, filter, sort, total }: ReviewToolbarProps) {
   const router = useRouter();
-  const pathname = usePathname();
   const toolbarRef = useRef<HTMLDivElement>(null);
   const [sorting, startSorting] = useTransition();
   // Shows the chosen order at once, while the page for it is still loading.
@@ -51,7 +52,7 @@ export function ReviewToolbar({ filter, sort, total }: ReviewToolbarProps) {
               return (
                 <li key={option} className="flex-auto shrink-0 lg:flex-none">
                   <Link
-                    href={reviewsHref(pathname, option, sort)}
+                    href={reviewsHref(stayId, option, sort)}
                     scroll={false}
                     onClick={bringReviewsIntoView}
                     aria-current={active ? "true" : undefined}
@@ -85,7 +86,7 @@ export function ReviewToolbar({ filter, sort, total }: ReviewToolbarProps) {
               bringReviewsIntoView();
               startSorting(() => {
                 setShownSort(next);
-                router.push(reviewsHref(pathname, filter, next), { scroll: false });
+                router.push(reviewsHref(stayId, filter, next), { scroll: false });
               });
             }}
             className="h-9 cursor-pointer appearance-none rounded-lg bg-transparent ps-2 pe-7 text-[13px] font-medium text-ink hover:bg-surface-2 aria-busy:opacity-60"

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { FIRST_PAGE_SIZE, NEXT_PAGE_SIZE } from "@/application/reviews/list-reviews";
-import { parseReviewFilter, parseReviewSort } from "@/application/reviews/parse-query";
+import { parseFilterSegments, parseReviewSort } from "@/application/reviews/parse-query";
 import { useCases } from "@/infrastructure/container";
 import { AdSlot } from "@/ui/reviews/ad-slot";
 import { EmptyState } from "@/ui/reviews/empty-state";
@@ -13,7 +13,7 @@ import { ReviewFeed } from "@/ui/reviews/review-feed";
 import { ReviewToolbar } from "@/ui/reviews/review-toolbar";
 import { ReviewsSkeleton } from "@/ui/reviews/reviews-skeleton";
 
-type Props = PageProps<"/stays/[stayId]/reviews">;
+type Props = PageProps<"/stays/[stayId]/reviews/[[...filter]]">;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const stay = await useCases.getStay.execute((await params).stayId);
@@ -31,10 +31,10 @@ export default function ReviewsPage({ params, searchParams }: Props) {
 }
 
 async function ReviewsContent({ params, searchParams }: Props) {
-  const { stayId } = await params;
-  const query = await searchParams;
-  const filter = parseReviewFilter(query.filter);
-  const sort = parseReviewSort(query.sort);
+  const { stayId, filter: segments } = await params;
+  const filter = parseFilterSegments(segments);
+  if (!filter) notFound();
+  const sort = parseReviewSort((await searchParams).sort);
 
   const stay = await useCases.getStay.execute(stayId);
   if (!stay) notFound();
@@ -63,11 +63,11 @@ async function ReviewsContent({ params, searchParams }: Props) {
 
       <section aria-label="دیدگاه‌ها" className="min-w-0 lg:row-span-2 lg:grid lg:grid-rows-subgrid">
         <div className="contents lg:block lg:self-end">
-          <ReviewToolbar filter={filter} sort={sort} total={firstPage.total} />
+          <ReviewToolbar stayId={stayId} filter={filter} sort={sort} total={firstPage.total} />
         </div>
         <div className="min-w-0">
           {firstPage.total === 0 ? (
-            <EmptyState pathname={`/stays/${stayId}/reviews`} sort={sort} filtered={filter !== "all"} />
+            <EmptyState stayId={stayId} sort={sort} filtered={filter !== "all"} />
           ) : (
             <ReviewFeed
               key={`${filter}:${sort}`}

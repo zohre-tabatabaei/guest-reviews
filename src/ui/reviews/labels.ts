@@ -21,12 +21,3 @@ export const SORT_LABELS: Record<ReviewSort, string> = {
   highest: "بیشترین امتیاز",
   lowest: "کمترین امتیاز",
 };
-
-// Defaults stay out of the URL so the plain page address is the canonical one.
-export function reviewsHref(pathname: string, filter: ReviewFilter, sort: ReviewSort): string {
-  const params = new URLSearchParams();
-  if (filter !== "all") params.set("filter", filter);
-  if (sort !== "helpful") params.set("sort", sort);
-  const query = params.toString();
-  return query ? `${pathname}?${query}` : pathname;
-}

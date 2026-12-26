@@ -8,8 +8,8 @@ The page shows a rating summary (average, star distribution, four criteria), a f
 
 The design is one desktop screen, so the work is in two branches:
 
-- **`design-exact`** (this branch): the design built as given. On phones, which the design does not show, its columns simply stack.
-- **[`main`](../../tree/main)**: the version I recommend. It is this design plus the UX changes I propose, one commit per change, with the reasons in `docs/ux-decisions.md` on that branch.
+- **`main`** (this branch): the version I recommend. It is the design plus the UX changes I propose: a different layout on phones, reviews as cards, collapsed host replies, and a few more. Each change is a separate commit, and [docs/ux-decisions.md](docs/ux-decisions.md) explains why.
+- **[`design-exact`](../../tree/design-exact)**: the design built as given. On phones, which the design does not show, its columns simply stack.
 
 Both branches share the same architecture, tests and CI. To see every change in one place, [compare the two branches](../../compare/design-exact...main).
 
@@ -24,7 +24,7 @@ Both branches share the same architecture, tests and CI. To see every change in 
   </tr>
 </table>
 
-Desktop at 1280px and a phone at 390px, in the light and dark themes.
+Desktop at 1280px and a phone at 390px, in the light and dark themes. The reasons behind the layout and interaction choices are in [docs/ux-decisions.md](docs/ux-decisions.md).
 
 ## Running it
 
@@ -77,7 +77,7 @@ Dependencies point inwards: `ui` and `app` call `application`, which uses `domai
 
 ## Decisions
 
-Technical decisions:
+UI/UX decisions (phone layout, filters, host replies, empty and error states, accessibility) are in [docs/ux-decisions.md](docs/ux-decisions.md). The technical ones:
 
 - **Overall rating is derived, not stored.** It is the mean of the four criteria, so it cannot disagree with them.
 - **Every sort falls back to "newest".** Ties never swap places between requests, so paging does not repeat or skip reviews.

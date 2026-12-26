@@ -98,5 +98,5 @@ Technical decisions:
 
 - English and Arabic versions. The language menu lists them and explains they are not ready yet.
 - Writing a review, replying, reporting, and signing in. The design does not cover them; the buttons explain that sign-in is needed.
-- One helpful vote per person is remembered in the browser only. Enforcing it properly needs user accounts on the server.
+- "Helpful" votes are limited to one per visitor with an `HttpOnly` cookie and a rate limit, both kept in memory. Tying votes to people needs user accounts and a database.
 - Data is kept in memory and resets when the server restarts.

@@ -99,8 +99,10 @@ function HelpfulButton({ reviewId, initialCount }: { reviewId: string; initialCo
         body: JSON.stringify({ vote }),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = (await response.json()) as { helpfulCount: number };
+      const data = (await response.json()) as { helpfulCount: number; voted: boolean };
+      // The server decides whether this visitor's vote counts; its answer replaces our guess.
       setCount(data.helpfulCount);
+      helpfulVotes.set(reviewId, data.voted);
     } catch {
       setCount(previous);
       helpfulVotes.set(reviewId, voted);

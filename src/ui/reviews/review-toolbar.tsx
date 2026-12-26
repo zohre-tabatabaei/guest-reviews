@@ -1,20 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useOptimistic, useTransition } from "react";
 import { REVIEW_FILTERS, REVIEW_SORTS, type ReviewFilter, type ReviewSort } from "@/domain/reviews/review-query";
 import { ChevronDownIcon, ImageIcon } from "@/ui/common/icons";
-import { FILTER_LABELS, SORT_LABELS, reviewsHref } from "./labels";
+import { reviewsHref } from "@/lib/review-urls";
+import { FILTER_LABELS, SORT_LABELS } from "./labels";
 
 interface ReviewToolbarProps {
+  stayId: string;
   filter: ReviewFilter;
   sort: ReviewSort;
 }
 
-export function ReviewToolbar({ filter, sort }: ReviewToolbarProps) {
+export function ReviewToolbar({ stayId, filter, sort }: ReviewToolbarProps) {
   const router = useRouter();
-  const pathname = usePathname();
   const [sorting, startSorting] = useTransition();
   // Shows the chosen order at once, while the page for it is still loading.
   const [shownSort, setShownSort] = useOptimistic(sort);
@@ -29,7 +30,7 @@ export function ReviewToolbar({ filter, sort }: ReviewToolbarProps) {
             return (
               <li key={option} className="shrink-0">
                 <Link
-                  href={reviewsHref(pathname, option, sort)}
+                  href={reviewsHref(stayId, option, sort)}
                   scroll={false}
                   aria-current={active ? "true" : undefined}
                   className={`flex h-9 items-center justify-center gap-1.5 rounded-full border px-4 text-[13px] whitespace-nowrap transition-colors ${
@@ -54,7 +55,7 @@ export function ReviewToolbar({ filter, sort }: ReviewToolbarProps) {
             const next = event.target.value as ReviewSort;
             startSorting(() => {
               setShownSort(next);
-              router.push(reviewsHref(pathname, filter, next), { scroll: false });
+              router.push(reviewsHref(stayId, filter, next), { scroll: false });
             });
           }}
           className="h-9 cursor-pointer appearance-none rounded-lg bg-transparent ps-2 pe-7 text-[13px] font-medium text-ink hover:bg-surface-2 aria-busy:opacity-60"

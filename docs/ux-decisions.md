@@ -63,5 +63,7 @@ This page lists only what `main` changes compared with the design. The [`design-
 ## Also added
 
 - **States:** a message when a filter has no results, an inline message if "show more" fails, and a "not found" page.
+- **Photo viewer:** a review photo opens large, with next/previous buttons and arrow keys.
+- **Readable addresses:** the filter is part of the address and the order is added only when changed (`/reviews/verified?sort=newest`), so a filtered list can be shared, survives a refresh, and works with the back button.
 - **Header:** stays at the top while scrolling; on phones the menu slides in from the right.
 - **Accessibility:** full keyboard use, open/closed state announced, and no motion when the system asks for reduced motion.

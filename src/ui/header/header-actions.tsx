@@ -35,7 +35,6 @@ export function HeaderUtilities() {
   const toast = useToast();
   return (
     <div className="flex items-center gap-3">
-      <ThemeToggle />
       <button
         type="button"
         aria-label="امتیازهای من"
@@ -44,6 +43,7 @@ export function HeaderUtilities() {
       >
         <span aria-hidden="true">$</span>
       </button>
+      <ThemeToggle />
       <LanguageSwitcher />
     </div>
   );

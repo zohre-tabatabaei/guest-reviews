@@ -1,9 +1,10 @@
 "use client";
 
 import { Dropdown, dropdownItemClass } from "@/ui/common/dropdown";
-import { CheckIcon } from "@/ui/common/icons";
+import { CheckIcon, ChevronDownIcon, GlobeIcon } from "@/ui/common/icons";
 import { useToast } from "@/ui/common/toast";
 
+// A globe, not a flag: a flag stands for a country, and these languages are each spoken in several.
 // Each name is written in its own language and marked with lang, so screen readers pronounce it right.
 const LANGUAGES = [
   { code: "fa", short: "FA", name: "فارسی", dir: "rtl", notReady: null },
@@ -20,8 +21,14 @@ export function LanguageSwitcher() {
     <Dropdown
       ariaLabel={`زبان: ${CURRENT.name}`}
       panelClassName="left-0"
-      buttonClassName="flex size-7 items-center justify-center rounded-full"
-      label={<IranFlag />}
+      buttonClassName="flex h-8 items-center gap-1.5 rounded-full border border-line ps-2 pe-2.5 text-xs font-semibold text-ink hover:bg-surface-2"
+      label={
+        <>
+          <GlobeIcon size={15} className="text-muted" />
+          <span lang="en">{CURRENT.short}</span>
+          <ChevronDownIcon size={13} className="text-muted" />
+        </>
+      }
     >
       {(close) => (
         <ul>
@@ -52,22 +59,5 @@ export function LanguageSwitcher() {
         </ul>
       )}
     </Dropdown>
-  );
-}
-
-function IranFlag() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-      <clipPath id="flag-circle">
-        <circle cx="14" cy="14" r="14" />
-      </clipPath>
-      <g clipPath="url(#flag-circle)">
-        <rect width="28" height="9.5" fill="#239f40" />
-        <rect y="9.5" width="28" height="9" fill="#fff" />
-        <rect y="18.5" width="28" height="9.5" fill="#da0000" />
-        <path d="M14 11.2c-1.5.6-1.9 2.4-.9 3.5-1-.2-1.6-1-1.6-1.9 0 1.4 1 2.5 2.5 2.7 1.5-.2 2.5-1.3 2.5-2.7 0 .9-.6 1.7-1.6 1.9 1-1.1.6-2.9-.9-3.5z" fill="#da0000" />
-      </g>
-      <circle cx="14" cy="14" r="13.5" fill="none" stroke="rgb(0 0 0 / 0.08)" />
-    </svg>
   );
 }

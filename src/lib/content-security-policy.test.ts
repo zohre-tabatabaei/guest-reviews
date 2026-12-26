@@ -13,6 +13,14 @@ describe("contentSecurityPolicy", () => {
     expect(contentSecurityPolicy("abc", true)).toContain("'unsafe-eval'");
   });
 
+  it("denies by default and opens only what the page uses", () => {
+    const policy = contentSecurityPolicy("abc", false);
+    expect(policy).toContain("default-src 'none'");
+    for (const directive of ["img-src 'self'", "font-src 'self'", "connect-src 'self'", "style-src 'self'"]) {
+      expect(policy).toContain(directive);
+    }
+  });
+
   it("blocks plugins and framing", () => {
     const policy = contentSecurityPolicy("abc", false);
     expect(policy).toContain("object-src 'none'");

@@ -62,8 +62,8 @@ async function ReviewsContent({ params, searchParams }: Props) {
       </div>
 
       <section aria-label="دیدگاه‌ها" className="min-w-0 lg:row-span-2 lg:grid lg:grid-rows-subgrid">
-        <div className="mb-5 lg:mb-0 lg:self-end">
-          <ReviewToolbar filter={filter} sort={sort} />
+        <div className="contents lg:block lg:self-end">
+          <ReviewToolbar filter={filter} sort={sort} total={firstPage.total} />
         </div>
         <div className="min-w-0">
           {firstPage.total === 0 ? (

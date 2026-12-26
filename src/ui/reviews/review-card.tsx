@@ -20,7 +20,7 @@ export function ReviewCard({ review }: { review: ReviewDto }) {
     <article
       id={review.id}
       aria-labelledby={`${review.id}-author`}
-      className="scroll-mt-6 py-8 first:pt-2"
+      className="scroll-mt-6 rounded-2xl border border-line bg-surface p-4 sm:p-6"
     >
       <header className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-3">

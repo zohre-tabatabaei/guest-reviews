@@ -49,7 +49,7 @@ export function ReviewFeed({ stayId, filter, sort, initialPage, nextPageSize }: 
 
   return (
     <>
-      <div className="mt-3 divide-y divide-line lg:mt-0">
+      <div className="mt-5 space-y-4 lg:mt-0">
         {items.map((review) => (
           <ReviewCard key={review.id} review={review} />
         ))}

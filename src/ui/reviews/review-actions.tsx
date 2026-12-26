@@ -32,7 +32,7 @@ export function ReviewActions({ reviewId, helpfulCount, detailsId, detailsOpen, 
   };
 
   return (
-    <div className="mt-6 flex items-center justify-between gap-2">
+    <div className="mt-5 flex items-center justify-between gap-2 border-t border-line pt-3">
       <div className="flex items-center gap-2 sm:gap-4">
         <HelpfulButton reviewId={reviewId} initialCount={helpfulCount} />
         <button type="button" onClick={() => toast(SIGN_IN_REQUIRED)} className={actionClass}>

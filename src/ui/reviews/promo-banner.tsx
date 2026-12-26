@@ -52,9 +52,9 @@ function Coins() {
   );
 }
 
-function Illustration() {
+export function Illustration({ size = 64 }: { size?: number }) {
   return (
-    <svg width="64" height="64" viewBox="0 0 72 72" className="relative shrink-0" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 72 72" className="relative shrink-0" aria-hidden="true">
       <rect x="10" y="16" width="38" height="46" rx="6" fill="#fff" stroke="#c9dbe0" />
       <rect x="16" y="26" width="26" height="4" rx="2" fill="#d8e6ea" />
       <rect x="16" y="34" width="20" height="4" rx="2" fill="#d8e6ea" />

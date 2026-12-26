@@ -7,6 +7,7 @@ import { useCases } from "@/infrastructure/container";
 import { AdSlot } from "@/ui/reviews/ad-slot";
 import { EmptyState } from "@/ui/reviews/empty-state";
 import { PromoBanner } from "@/ui/reviews/promo-banner";
+import { MobileExtras } from "@/ui/reviews/mobile-extras";
 import { RatingSummaryCard } from "@/ui/reviews/rating-summary-card";
 import { ReviewFeed } from "@/ui/reviews/review-feed";
 import { ReviewToolbar } from "@/ui/reviews/review-toolbar";
@@ -52,10 +53,11 @@ async function ReviewsContent({ params, searchParams }: Props) {
           <p className="text-[13px] text-muted">{stay.name}</p>
           <h1 className="mt-2 text-2xl font-extrabold">تجربه و دیدگاه مهمانان</h1>
         </div>
-        <div className="flex flex-col gap-5 lg:gap-8">
+        <div className="flex flex-col gap-3 lg:gap-8">
           <RatingSummaryCard summary={summary} />
-          <PromoBanner />
-          <AdSlot />
+          <MobileExtras className="lg:hidden" />
+          <PromoBanner className="hidden lg:flex" />
+          <AdSlot className="hidden lg:flex" />
         </div>
       </div>
 

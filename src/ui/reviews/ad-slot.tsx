@@ -1,13 +1,14 @@
 // A placeholder for an ad. The faint landscape behind the label shows that something visual goes
 // here, without looking like real content.
-export function AdSlot({ className = "" }: { className?: string }) {
+// `compact` is the phone size, shorter than the desktop box.
+export function AdSlot({ className = "", compact = false }: { className?: string; compact?: boolean }) {
   return (
     <aside
       aria-label="تبلیغات"
-      className={`relative flex h-95 items-center justify-center overflow-hidden rounded-2xl border border-line bg-summary select-none ${className}`}
+      className={`relative ${compact ? "h-55" : "h-95"} items-center justify-center overflow-hidden rounded-2xl border border-line bg-summary select-none ${className}`}
     >
       <Landscape />
-      <span className="relative text-5xl font-bold text-ad-ink">محل تبلیغات</span>
+      <span className={`relative font-bold text-ad-ink ${compact ? "text-4xl" : "text-5xl"}`}>محل تبلیغات</span>
     </aside>
   );
 }

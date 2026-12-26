@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { FIRST_PAGE_SIZE, NEXT_PAGE_SIZE } from "@/application/reviews/list-reviews";
-import { parseFilterSegments, parseReviewSort } from "@/application/reviews/parse-query";
+import { parseReviewPath } from "@/application/reviews/parse-query";
 import { useCases } from "@/infrastructure/container";
 import { AdSlot } from "@/ui/reviews/ad-slot";
 import { EmptyState } from "@/ui/reviews/empty-state";
@@ -13,28 +13,28 @@ import { ReviewFeed } from "@/ui/reviews/review-feed";
 import { ReviewToolbar } from "@/ui/reviews/review-toolbar";
 import { ReviewsSkeleton } from "@/ui/reviews/reviews-skeleton";
 
-type Props = PageProps<"/stays/[stayId]/reviews/[[...filter]]">;
+type Props = PageProps<"/stays/[stayId]/reviews/[[...view]]">;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const stay = await useCases.getStay.execute((await params).stayId);
   return { title: stay ? `دیدگاه مهمانان ${stay.name}` : "اقامتگاه پیدا نشد" };
 }
 
-export default function ReviewsPage({ params, searchParams }: Props) {
+export default function ReviewsPage({ params }: Props) {
   return (
     <main className="mx-auto max-w-328 px-4 pt-6 pb-20 sm:px-6 lg:px-8 lg:pt-10">
       <Suspense fallback={<ReviewsSkeleton />}>
-        <ReviewsContent params={params} searchParams={searchParams} />
+        <ReviewsContent params={params} />
       </Suspense>
     </main>
   );
 }
 
-async function ReviewsContent({ params, searchParams }: Props) {
-  const { stayId, filter: segments } = await params;
-  const filter = parseFilterSegments(segments);
-  if (!filter) notFound();
-  const sort = parseReviewSort((await searchParams).sort);
+async function ReviewsContent({ params }: Pick<Props, "params">) {
+  const { stayId, view: segments } = await params;
+  const view = parseReviewPath(segments);
+  if (!view) notFound();
+  const { filter, sort } = view;
 
   const stay = await useCases.getStay.execute(stayId);
   if (!stay) notFound();

@@ -1,19 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { parseFilterSegments, parseReviewSort } from "./parse-query";
+import { parseReviewPath, parseReviewSort } from "./parse-query";
 
-describe("parseFilterSegments", () => {
-  it("reads no segment as the full list", () => {
-    expect(parseFilterSegments(undefined)).toBe("all");
+describe("parseReviewPath", () => {
+  it("reads no segment as the default view", () => {
+    expect(parseReviewPath(undefined)).toEqual({ filter: "all", sort: "helpful" });
   });
 
-  it("accepts a known filter", () => {
-    expect(parseFilterSegments(["host-reply"])).toBe("host-reply");
+  it("reads a single segment as a filter or a sort", () => {
+    expect(parseReviewPath(["host-reply"])).toEqual({ filter: "host-reply", sort: "helpful" });
+    expect(parseReviewPath(["newest"])).toEqual({ filter: "all", sort: "newest" });
   });
 
-  it("rejects unknown names, a written-out default and extra segments", () => {
-    expect(parseFilterSegments(["cheap"])).toBeNull();
-    expect(parseFilterSegments(["all"])).toBeNull();
-    expect(parseFilterSegments(["photos", "newest"])).toBeNull();
+  it("reads a filter followed by a sort", () => {
+    expect(parseReviewPath(["photos", "lowest"])).toEqual({ filter: "photos", sort: "lowest" });
+  });
+
+  it("rejects unknown names, written-out defaults, the wrong order and extra segments", () => {
+    expect(parseReviewPath(["cheap"])).toBeNull();
+    expect(parseReviewPath(["all"])).toBeNull();
+    expect(parseReviewPath(["helpful"])).toBeNull();
+    expect(parseReviewPath(["newest", "photos"])).toBeNull();
+    expect(parseReviewPath(["photos", "newest", "extra"])).toBeNull();
   });
 });
 

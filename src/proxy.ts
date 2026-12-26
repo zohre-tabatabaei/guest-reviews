@@ -1,18 +1,26 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { isReviewFilter } from "@/domain/reviews/review-query";
+import { parseReviewPath } from "@/application/reviews/parse-query";
+import { isReviewFilter, isReviewSort } from "@/domain/reviews/review-query";
+import { reviewsHref } from "@/lib/review-urls";
 
-// Addresses from before the filter moved into the path (/reviews?filter=photos) are sent on to
-// the new form (/reviews/photos), so links that were shared earlier still work. The sort is kept.
+// Older addresses kept the filter and the sort in the query (/reviews?filter=photos&sort=newest).
+// They are sent on to the path form (/reviews/photos/newest), so links shared earlier still work.
 export function proxy(request: NextRequest) {
-  const url = request.nextUrl.clone();
-  const filter = url.searchParams.get("filter");
-  if (filter === null) return NextResponse.next();
+  const { pathname, searchParams } = request.nextUrl;
+  const filter = searchParams.get("filter");
+  const sort = searchParams.get("sort");
+  if (filter === null && sort === null) return NextResponse.next();
 
-  url.searchParams.delete("filter");
-  if (isReviewFilter(filter) && filter !== "all") url.pathname = `${url.pathname}/${filter}`;
-  return NextResponse.redirect(url, 308);
+  const [, stayId, , ...segments] = pathname.split("/").filter(Boolean);
+  const current = parseReviewPath(segments) ?? { filter: "all", sort: "helpful" };
+  const target = reviewsHref(
+    decodeURIComponent(stayId),
+    isReviewFilter(filter) ? filter : current.filter,
+    isReviewSort(sort) ? sort : current.sort,
+  );
+  return NextResponse.redirect(new URL(target, request.url), 308);
 }
 
 export const config = {
-  matcher: "/stays/:stayId/reviews",
+  matcher: ["/stays/:stayId/reviews", "/stays/:stayId/reviews/:path*"],
 };

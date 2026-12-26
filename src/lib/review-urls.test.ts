@@ -6,12 +6,9 @@ describe("reviewsHref", () => {
     expect(reviewsHref("bagh-bahar", "all", "helpful")).toBe("/stays/bagh-bahar/reviews");
   });
 
-  it("puts the filter in the path", () => {
+  it("puts the filter and the sort in the path", () => {
     expect(reviewsHref("bagh-bahar", "verified", "helpful")).toBe("/stays/bagh-bahar/reviews/verified");
-  });
-
-  it("puts the order in the query", () => {
-    expect(reviewsHref("bagh-bahar", "all", "newest")).toBe("/stays/bagh-bahar/reviews?sort=newest");
-    expect(reviewsHref("bagh-bahar", "photos", "lowest")).toBe("/stays/bagh-bahar/reviews/photos?sort=lowest");
+    expect(reviewsHref("bagh-bahar", "all", "newest")).toBe("/stays/bagh-bahar/reviews/newest");
+    expect(reviewsHref("bagh-bahar", "photos", "lowest")).toBe("/stays/bagh-bahar/reviews/photos/lowest");
   });
 });

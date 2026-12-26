@@ -55,6 +55,8 @@ export function LanguageSwitcher() {
   );
 }
 
+// The flag of Iran: green, white and red bands, the red emblem in the middle, and the takbir
+// written along the inner edges of the green and red bands (drawn as short white marks at this size).
 function IranFlag() {
   return (
     <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
@@ -65,7 +67,38 @@ function IranFlag() {
         <rect width="28" height="9.5" fill="#239f40" />
         <rect y="9.5" width="28" height="9" fill="#fff" />
         <rect y="18.5" width="28" height="9.5" fill="#da0000" />
-        <path d="M14 11.2c-1.5.6-1.9 2.4-.9 3.5-1-.2-1.6-1-1.6-1.9 0 1.4 1 2.5 2.5 2.7 1.5-.2 2.5-1.3 2.5-2.7 0 .9-.6 1.7-1.6 1.9 1-1.1.6-2.9-.9-3.5z" fill="#da0000" />
+        <g fill="#fff" opacity="0.9">
+          <rect x="1.1" y="8.75" width="1.3" height="0.5" />
+          <rect x="3.5" y="8.75" width="1.3" height="0.5" />
+          <rect x="5.9" y="8.75" width="1.3" height="0.5" />
+          <rect x="8.3" y="8.75" width="1.3" height="0.5" />
+          <rect x="10.7" y="8.75" width="1.3" height="0.5" />
+          <rect x="13.35" y="8.75" width="1.3" height="0.5" />
+          <rect x="16" y="8.75" width="1.3" height="0.5" />
+          <rect x="18.4" y="8.75" width="1.3" height="0.5" />
+          <rect x="20.8" y="8.75" width="1.3" height="0.5" />
+          <rect x="23.2" y="8.75" width="1.3" height="0.5" />
+          <rect x="25.6" y="8.75" width="1.3" height="0.5" />
+          <rect x="1.1" y="18.75" width="1.3" height="0.5" />
+          <rect x="3.5" y="18.75" width="1.3" height="0.5" />
+          <rect x="5.9" y="18.75" width="1.3" height="0.5" />
+          <rect x="8.3" y="18.75" width="1.3" height="0.5" />
+          <rect x="10.7" y="18.75" width="1.3" height="0.5" />
+          <rect x="13.35" y="18.75" width="1.3" height="0.5" />
+          <rect x="16" y="18.75" width="1.3" height="0.5" />
+          <rect x="18.4" y="18.75" width="1.3" height="0.5" />
+          <rect x="20.8" y="18.75" width="1.3" height="0.5" />
+          <rect x="23.2" y="18.75" width="1.3" height="0.5" />
+          <rect x="25.6" y="18.75" width="1.3" height="0.5" />
+        </g>
+        <g fill="#da0000" transform="translate(9.75 9.92) scale(0.085)">
+          <path d="M47 88C20 85 10 60 22 38C27 29 33 24 38 22C30 34 28 52 34 66C38 76 43 82 47 88Z" />
+          <path d="M53 88C80 85 90 60 78 38C73 29 67 24 62 22C70 34 72 52 66 66C62 76 57 82 53 88Z" />
+          <path d="M46 79C33 73 30 56 37 44C36 56 39 68 46 79Z" />
+          <path d="M54 79C67 73 70 56 63 44C64 56 61 68 54 79Z" />
+          <path d="M48.3 30L50 17L51.7 30L51.7 88L48.3 88Z" />
+          <path d="M41 13Q45.5 8 50 13Q54.5 8 59 13L59 15.5Q54.5 10.5 50 15.5Q45.5 10.5 41 15.5Z" />
+        </g>
       </g>
       <circle cx="14" cy="14" r="13.5" fill="none" stroke="rgb(0 0 0 / 0.08)" />
     </svg>

@@ -1,10 +1,12 @@
-# UX decisions
+# Decisions
 
 [فارسی](ux-decisions.fa.md)
 
-This page lists only what `main` changes compared with the design. The [`design-exact`](../../../tree/design-exact) branch keeps the design as given. Each change below is a separate commit.
+This page lists what `main` changes compared with the design, and the main technical decisions behind it. The [`design-exact`](../../../tree/design-exact) branch keeps the design as given. Each change below is a separate commit.
 
-## 1. Each review sits in its own card
+## Design changes
+
+### 1. Each review sits in its own card
 
 **Problem:** reviews are separated only by thin lines. In a longer list the space inside a review is close to the space between two reviews, so text, photos, reply and actions run together.
 
@@ -12,7 +14,7 @@ This page lists only what `main` changes compared with the design. The [`design-
 
 **Decision:** a card gives each review a clear boundary, so the list reads as separate, ordered units instead of scattered text.
 
-## 2. Host replies are collapsed
+### 2. Host replies are collapsed
 
 **Problem:** every reply is open, which roughly doubles the length of the list, while most readers scan the reviews, not the replies.
 
@@ -20,7 +22,7 @@ This page lists only what `main` changes compared with the design. The [`design-
 
 **Decision:** the reviews stay easy to scan and the button still shows that a reply exists; a reader who picks the "host reply" filter sees several replies on one screen, each next to what it answers.
 
-## 3. Ten reviews on first load
+### 3. Ten reviews on first load
 
 **Problem:** three reviews are too few to judge a stay, so almost every visitor has to click "show more" straight away.
 
@@ -28,7 +30,7 @@ This page lists only what `main` changes compared with the design. The [`design-
 
 **Decision:** the first view gives a real picture of the stay.
 
-## 4. A language menu instead of a flag
+### 4. A language menu instead of a flag
 
 **Problem:** a flag stands for a country, not a language. Persian, Arabic and English are each spoken in several countries, so a single flag leaves readers out on an international platform.
 
@@ -36,7 +38,7 @@ This page lists only what `main` changes compared with the design. The [`design-
 
 **Decision:** the globe is the widely understood sign for "language", and the header splits into account items and display settings.
 
-## 5. One accent colour in the side column
+### 5. One accent colour in the side column
 
 **Problem:** the red button reads as a warning rather than an invitation and competes with the gold stars; the empty grey ad box looks unfinished.
 
@@ -44,7 +46,7 @@ This page lists only what `main` changes compared with the design. The [`design-
 
 **Decision:** one accent colour makes the side column read as one group, separate from the reviews.
 
-## 6. A compact rating card on phones
+### 6. A compact rating card on phones
 
 **Problem:** the design is desktop only. Stacked on a phone, the rating card and banners take about one and a half screens before the first review.
 
@@ -52,7 +54,7 @@ This page lists only what `main` changes compared with the design. The [`design-
 
 **Decision:** the rating card still comes first, and the filters are on the first screen.
 
-## 7. Always-available filters on phones
+### 7. Always-available filters on phones
 
 **Problem:** on a phone, the filters are left far behind once the reader scrolls into the reviews.
 
@@ -60,10 +62,34 @@ This page lists only what `main` changes compared with the design. The [`design-
 
 **Decision:** filters are always one tap away, and the count confirms the result of each filter.
 
-## Also added
+### Also added
 
 - **States:** a message when a filter has no results, an inline message if "show more" fails, and a "not found" page.
 - **Photo viewer:** a review photo opens large, with next/previous buttons and arrow keys.
 - **Readable addresses:** the filter and the order are part of the address, with no query string (`/reviews/verified/newest`), so a filtered list can be shared, survives a refresh, and works with the back button.
 - **Header:** stays at the top while scrolling; on phones the menu slides in from the right.
 - **Accessibility:** full keyboard use, open/closed state announced, and no motion when the system asks for reduced motion.
+
+## Technical decisions
+
+### Clean Architecture
+
+**Structure:** the code is split into four layers. `domain` holds the entities and rules (score, filters, sorting) with no framework imports; `application` holds the use cases (list reviews, rating summary, "helpful" vote); `infrastructure` holds the data source; `app` and `ui` hold the Next.js routes and components.
+
+**Rule:** dependencies point inwards only. The pages call use cases, and the use cases work through a repository interface defined in `domain`. The sample data sits behind that interface and is wired up in a single file, `src/infrastructure/container.ts`.
+
+**Decision:** moving to a real API means writing one class and changing that one file; no component or rule changes. The rules and use cases are tested on their own, without a browser.
+
+### Clean URLs
+
+**Structure:** the filter and the sort are part of the address: `/reviews`, `/reviews/photos`, `/reviews/newest`, `/reviews/photos/newest`. Defaults are left out, and an unknown name, a written-out default or the wrong order shows the "not found" page.
+
+**Compatibility:** older addresses with `?filter=` or `?sort=` are redirected (308) to the new form in `src/proxy.ts`, so links shared earlier still work.
+
+**Decision:** each view has exactly one readable address that can be shared, survives a refresh and works with the back button. The page reads its state only from the path, so the server renders it completely.
+
+### Also
+
+- **Server first:** the summary and the first ten reviews are rendered on the server; JavaScript is only needed for "show more", the "helpful" vote, menus and the photo viewer.
+- **Optimistic "helpful":** the count changes at once and is corrected if the request fails.
+- **Tests and CI:** 45 tests cover the rules, the use cases and address parsing. Every push to `main` runs lint, type checks, tests and a production build on GitHub Actions.

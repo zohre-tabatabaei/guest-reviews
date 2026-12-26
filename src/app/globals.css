@@ -11,15 +11,14 @@
   --subtle: #9a9aa0;
   --line: #e7e7ea;
   --brand: #c8073f;
-  --brand-hover: #a80635;
   --star: #f5a00b;
+  /* Text on star-coloured buttons: white on gold is too faint to read, so it is dark in both themes. */
+  --on-star: #1a1a1a;
   --accent: #f08a24;
   --star-empty: #dcdce1;
   --success: #16833a;
-  --ad: #d1d1d3;
-  --ad-ink: #a5a5a9;
-  --promo-from: #e3f2f1;
-  --promo-to: #fdf1e1;
+  --ad-ink: #8c8c90;
+  --summary: #fbf7ef;
   color-scheme: light;
 }
 
@@ -33,15 +32,13 @@
   --subtle: #76767d;
   --line: #36363d;
   --brand: #e5225a;
-  --brand-hover: #cc1a4d;
   --star: #f7b23b;
   --star-empty: #3a3a41;
   --accent: #f59b42;
   --success: #45c06e;
-  --ad: #26262b;
-  --ad-ink: #55555c;
-  --promo-from: #16282a;
-  --promo-to: #2a2117;
+  --ad-ink: #77716a;
+  /* In the dark theme the side cards share the page background and are set apart by their border. */
+  --summary: var(--surface);
   color-scheme: dark;
 }
 
@@ -54,15 +51,13 @@
   --color-subtle: var(--subtle);
   --color-line: var(--line);
   --color-brand: var(--brand);
-  --color-brand-hover: var(--brand-hover);
   --color-star: var(--star);
   --color-star-empty: var(--star-empty);
+  --color-on-star: var(--on-star);
   --color-accent: var(--accent);
   --color-success: var(--success);
-  --color-ad: var(--ad);
   --color-ad-ink: var(--ad-ink);
-  --color-promo-from: var(--promo-from);
-  --color-promo-to: var(--promo-to);
+  --color-summary: var(--summary);
   --font-sans: var(--font-vazirmatn), Tahoma, sans-serif;
 }
 

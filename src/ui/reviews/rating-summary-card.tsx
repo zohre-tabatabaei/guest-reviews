@@ -6,7 +6,7 @@ import { WriteReviewButton } from "./write-review-button";
 
 export function RatingSummaryCard({ summary }: { summary: RatingSummaryDto }) {
   return (
-    <section aria-labelledby="rating-summary-title" className="rounded-2xl border border-line bg-surface p-6">
+    <section aria-labelledby="rating-summary-title" className="rounded-2xl border border-line bg-summary p-6">
       <h2 id="rating-summary-title" className="sr-only">
         خلاصه امتیازها
       </h2>

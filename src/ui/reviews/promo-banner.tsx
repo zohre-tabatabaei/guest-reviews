@@ -9,7 +9,7 @@ export function PromoBanner({ className = "flex" }: { className?: string }) {
   return (
     <section
       aria-label="امتیاز هدیه برای ثبت نظر"
-      className={`relative items-center gap-2.5 overflow-hidden rounded-2xl bg-linear-to-l from-promo-from to-promo-to px-4 py-5 text-ink ${className}`}
+      className={`relative items-center gap-2.5 overflow-hidden rounded-2xl border border-line bg-summary px-4 py-5 text-ink ${className}`}
     >
       <Doodles />
 
@@ -17,7 +17,7 @@ export function PromoBanner({ className = "flex" }: { className?: string }) {
         <button
           type="button"
           onClick={() => toast(SIGN_IN_REQUIRED)}
-          className="rounded-lg bg-accent px-2.5 py-1.5 text-[11px] font-bold whitespace-nowrap text-white shadow-sm hover:brightness-95"
+          className="rounded-lg bg-star px-2.5 py-1.5 text-[11px] font-bold whitespace-nowrap text-on-star shadow-sm hover:brightness-95"
         >
           ثبت نظر و امتیاز
         </button>

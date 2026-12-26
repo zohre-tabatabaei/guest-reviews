@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3a6b"/><stop offset=".55" stop-color="#d97c4a"/><stop offset="1" stop-color="#f4b26a"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".8"><circle cx="60" cy="40" r="1.5"/><circle cx="140" cy="24" r="1.2"/><circle cx="300" cy="36" r="1.5"/><circle cx="410" cy="20" r="1.2"/><circle cx="220" cy="60" r="1"/></g>
+  <path d="M0 200c80-30 160-30 240 0s160 30 240 0v160H0z" fill="#c9824c"/>
+  <path d="M0 250c100-40 200-20 300 0s140 10 180-10v120H0z" fill="#a9643a"/>
+  <circle cx="240" cy="280" r="80" fill="url(#glow)"/>
+  <g fill="#6e3b22"><path d="M150 270l30-40 30 40z"/><path d="M290 270l30-40 30 40z"/></g>
+  <path d="M228 292l12-22 12 22z" fill="#ffb347"/><path d="M234 292l6-12 6 12z" fill="#ffe08a"/>
+  <g fill="#8a2f2f"><rect x="190" y="296" width="36" height="10" rx="3"/><rect x="254" y="296" width="36" height="10" rx="3"/></g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f2"/><stop offset="1" stop-color="#e6f2f5"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb4c2"/><stop offset="1" stop-color="#3f7f8f"/></linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#sky)"/>
+  <rect x="140" y="70" width="200" height="120" fill="#e8d3b0"/>
+  <path d="M130 70h220l-10-18H140z" fill="#b98d5b"/>
+  <g fill="#7b5a3a"><rect x="160" y="100" width="28" height="60" rx="14"/><rect x="226" y="92" width="28" height="68" rx="14"/><rect x="292" y="100" width="28" height="60" rx="14"/></g>
+  <g fill="#3f7a4a"><circle cx="70" cy="120" r="60"/><circle cx="30" cy="160" r="45"/><circle cx="410" cy="120" r="60"/><circle cx="450" cy="160" r="45"/></g>
+  <g fill="#2e6a3c"><circle cx="110" cy="170" r="36"/><circle cx="370" cy="170" r="36"/></g>
+  <rect y="190" width="480" height="170" fill="#7fae6a"/>
+  <path d="M200 190h80l70 170H130z" fill="url(#water)"/>
+  <path d="M210 205h60M190 240h100M170 290h140" stroke="#cfe8ee" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <path d="M215 200h50l-6 40h-38z" fill="#e8d3b0" opacity=".35"/>
+  <g fill="#5d9450"><rect x="100" y="200" width="14" height="160"/><rect x="366" y="200" width="14" height="160"/></g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9a8"/><stop offset="1" stop-color="#f3c58a"/></linearGradient>
+    <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fc1c9"/><stop offset="1" stop-color="#1e8f9e"/></linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#sky)"/>
+  <rect y="40" width="480" height="200" fill="#c98a55"/>
+  <g fill="#8a5533">
+    <path d="M40 240V120a40 40 0 0180 0v120z"/><path d="M150 240V110a45 45 0 0190 0v130z"/>
+    <path d="M270 240V110a45 45 0 0190 0v130z"/><path d="M380 240V120a40 40 0 0180 0v120z"/>
+  </g>
+  <g fill="#e9b97c" opacity=".55">
+    <path d="M52 240V124a28 28 0 0156 0v116z"/><path d="M162 240V114a33 33 0 0166 0v126z"/>
+    <path d="M282 240V114a33 33 0 0166 0v126z"/><path d="M392 240V124a28 28 0 0156 0v116z"/>
+  </g>
+  <rect y="40" width="480" height="14" fill="#a96a3d"/>
+  <rect y="236" width="480" height="124" fill="#d9c3a0"/>
+  <path d="M60 300l60-50h240l60 50z" fill="url(#pool)"/>
+  <path d="M110 268h260M95 282h290" stroke="#bff0f2" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <g fill="#2f7d4f"><circle cx="30" cy="250" r="22"/><circle cx="450" cy="250" r="22"/><circle cx="18" cy="236" r="14"/><circle cx="462" cy="236" r="14"/></g>
+  <g fill="#b0683a"><rect x="18" y="266" width="24" height="26" rx="3"/><rect x="438" y="266" width="24" height="26" rx="3"/></g>
+</svg>

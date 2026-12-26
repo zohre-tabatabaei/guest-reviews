@@ -8,7 +8,7 @@ The page shows a rating summary (average, star distribution, four criteria), a f
 
 The design is one desktop screen, so the work is in two branches:
 
-- **`main`** (this branch): the version I recommend. It is the design plus the UX changes I propose: a different layout on phones, reviews as cards, collapsed host replies, and a few more. Each change is a separate commit, and [docs/ux-decisions.md](docs/ux-decisions.md) explains why.
+- **`main`** (this branch): the version I recommend. It is the design plus the UX changes I propose: a different layout on phones, reviews as cards, collapsed host replies, and a few more. Each change is a separate commit, and [docs/ux-decisions.md](docs/ux-decisions.md) explains why ([فارسی](docs/ux-decisions.fa.md)).
 - **[`design-exact`](../../tree/design-exact)**: the design built as given. On phones, which the design does not show, its columns simply stack.
 
 Both branches share the same architecture, tests and CI. To see every change in one place, [compare the two branches](../../compare/design-exact...main).
@@ -86,7 +86,7 @@ Dependencies point inwards: `ui` and `app` call `application`, which uses `domai
 
 ## Decisions
 
-UI/UX decisions (phone layout, filters, host replies, empty and error states, accessibility) are in [docs/ux-decisions.md](docs/ux-decisions.md). The technical ones:
+What `main` changes compared with the design, and why, is in [docs/ux-decisions.md](docs/ux-decisions.md) ([فارسی](docs/ux-decisions.fa.md)). The technical decisions:
 
 - **Overall rating is derived, not stored.** It is the mean of the four criteria, so it cannot disagree with them.
 - **Every sort falls back to "newest".** Ties never swap places between requests, so paging does not repeat or skip reviews.

@@ -2,7 +2,7 @@ import type { ReviewRepository } from "@/domain/reviews/review-repository";
 import { matchesFilter, sortReviews, type ReviewFilter, type ReviewSort } from "@/domain/reviews/review-query";
 import { toReviewDto, type ReviewDto } from "./review-dto";
 
-export const FIRST_PAGE_SIZE = 3;
+export const FIRST_PAGE_SIZE = 10;
 export const NEXT_PAGE_SIZE = 6;
 export const MAX_PAGE_SIZE = 20;
 

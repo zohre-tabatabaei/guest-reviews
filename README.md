@@ -80,7 +80,7 @@ Dependencies point inwards: `ui` and `app` call `application`, which uses `domai
 ### Data flow
 
 - The first page of reviews and the summary are rendered on the server, so the page is complete before any JavaScript runs.
-- Filter and sort live in the URL: the filter is part of the path and the order is a query (`/stays/bagh-bahar/reviews/photos?sort=newest`). Defaults stay out of the address, unknown filters show the "not found" page, and old `?filter=` links are redirected by `src/proxy.ts`. Links can be shared and the back button works.
+- Filter and sort live in the URL path (`/stays/bagh-bahar/reviews/photos/newest`). Defaults stay out of the address, unknown names show the "not found" page, and old `?filter=` / `?sort=` links are redirected by `src/proxy.ts`. Links can be shared and the back button works.
 - "Show more" fetches `GET /api/stays/{stayId}/reviews?filter=&sort=&offset=&limit=` and appends the results.
 - "Helpful" is optimistic: the count changes at once and is corrected by `POST /api/reviews/{id}/helpful`.
 

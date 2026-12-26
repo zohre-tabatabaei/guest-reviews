@@ -1,8 +1,10 @@
 import type { ReviewFilter, ReviewSort } from "@/domain/reviews/review-query";
 
-// The filter is part of the path (/reviews/photos) and the order is a query (?sort=newest).
-// Defaults stay out of the address, so the plain page address is the canonical one.
+// The address is /reviews/[filter]/[sort]. Defaults stay out of it, so the plain page address is
+// the canonical one: /reviews, /reviews/photos, /reviews/newest, /reviews/photos/newest.
 export function reviewsHref(stayId: string, filter: ReviewFilter, sort: ReviewSort): string {
-  const path = filter === "all" ? `/stays/${stayId}/reviews` : `/stays/${stayId}/reviews/${filter}`;
-  return sort === "helpful" ? path : `${path}?sort=${sort}`;
+  const parts = [`/stays/${stayId}/reviews`];
+  if (filter !== "all") parts.push(filter);
+  if (sort !== "helpful") parts.push(sort);
+  return parts.join("/");
 }

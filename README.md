@@ -1,0 +1,93 @@
+# Guest Reviews
+
+The "guest experiences and reviews" section of a stay page, built from a design file with Next.js 16 and a Clean Architecture layout.
+
+The page shows a rating summary (average, star distribution, four criteria), a filterable and sortable list of reviews with photos and host replies, "helpful" votes, and paged loading. It is right-to-left, uses Persian digits and the Persian calendar, works from 360px phones up, and has a dark theme.
+
+## Two versions
+
+The design is one desktop screen, so the work is in two branches:
+
+- **`design-exact`** (this branch): the design built as given. On phones, which the design does not show, its columns simply stack.
+- **[`main`](../../tree/main)**: the version I recommend. It is this design plus the UX changes I propose, one commit per change, with the reasons in `docs/ux-decisions.md` on that branch.
+
+Both branches share the same architecture, tests and CI. To see every change in one place, [compare the two branches](../../compare/design-exact...main).
+
+<table>
+  <tr>
+    <td width="76%"><img src="docs/screenshots/desktop-light.png" alt="Desktop, light theme"></td>
+    <td width="24%"><img src="docs/screenshots/mobile-light.png" alt="Phone, light theme"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/desktop-dark.png" alt="Desktop, dark theme"></td>
+    <td><img src="docs/screenshots/mobile-dark.png" alt="Phone, dark theme"></td>
+  </tr>
+</table>
+
+Desktop at 1280px and a phone at 390px, in the light and dark themes.
+
+## Running it
+
+Requires Node.js 20.9+ and pnpm.
+
+```bash
+pnpm install
+pnpm dev          # http://localhost:4320
+```
+
+| Command | What it does |
+| --- | --- |
+| `pnpm test` | Unit tests for the domain and use cases (Vitest) |
+| `pnpm typecheck` | Generates route types and runs `tsc` |
+| `pnpm lint` | ESLint with the Next.js rules |
+| `pnpm build` | Production build |
+
+The same four checks run on GitHub Actions for every push to `main` and every pull request ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
+
+### Testing on a phone
+
+Next.js blocks its development scripts for any address other than `localhost`, so the page loads on a phone but nothing on it responds. Put this computer's network address in `.env.local` and restart `pnpm dev`:
+
+```bash
+echo "DEV_ORIGINS=$(ipconfig getifaddr en0)" > .env.local   # macOS
+```
+
+Then open `http://<that address>:4320` on the phone (same Wi-Fi). Several addresses can be separated with commas.
+
+## Architecture
+
+```
+src/
+  domain/          Entities, business rules and the repository port. No framework imports.
+  application/     Use cases: ListReviews, GetRatingSummary, ToggleHelpful, GetStay. Return plain DTOs.
+  infrastructure/  In-memory repositories, sample data, and the composition root (container.ts).
+  app/             Next.js routes: the page and two route handlers. Thin; they only call use cases.
+  ui/              React components (header, reviews, shared pieces).
+  lib/             Persian number and date formatting.
+```
+
+Dependencies point inwards: `ui` and `app` call `application`, which uses `domain`. `infrastructure` implements the domain's `ReviewRepository` port and is wired up in one place, `src/infrastructure/container.ts`. Replacing the sample data with a real API means writing one class that implements the port and changing that file; no component changes.
+
+### Data flow
+
+- The first page of reviews and the summary are rendered on the server, so the page is complete before any JavaScript runs.
+- Filter and sort live in the URL (`?filter=photos&sort=newest`). Links can be shared and the back button works.
+- "Show more" fetches `GET /api/stays/{stayId}/reviews?filter=&sort=&offset=&limit=` and appends the results.
+- "Helpful" is optimistic: the count changes at once and is corrected by `POST /api/reviews/{id}/helpful`.
+
+## Decisions
+
+Technical decisions:
+
+- **Overall rating is derived, not stored.** It is the mean of the four criteria, so it cannot disagree with them.
+- **Every sort falls back to "newest".** Ties never swap places between requests, so paging does not repeat or skip reviews.
+- **Unknown query values fall back to defaults** instead of returning an error page.
+- **Sample data keeps the design's averages** with 15 reviews (4.6 overall; criteria 4.8/4.7/4.5/4.4), and a test keeps it that way.
+- **No UI library.** The few interactive pieces (menus, drawer, lightbox, toast) are small, and native `<dialog>` handles focus and Escape.
+
+## Not included
+
+- English and Arabic versions. The language menu lists them and explains they are not ready yet.
+- Writing a review, replying, reporting, and signing in. The design does not cover them; the buttons explain that sign-in is needed.
+- One helpful vote per person is remembered in the browser only. Enforcing it properly needs user accounts on the server.
+- Data is kept in memory and resets when the server restarts.

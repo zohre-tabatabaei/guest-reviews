@@ -13,6 +13,15 @@ The design is one desktop screen, so the work is in two branches:
 
 Both branches share the same architecture, tests and CI. To see every change in one place, [compare the two branches](../../compare/design-exact...main).
 
+Both versions are live:
+
+| Version | Link |
+| --- | --- |
+| `main`, recommended | https://guest-reviews-nu.vercel.app/stays/bagh-bahar/reviews |
+| `design-exact` | https://guest-reviews-git-design-exact-guest-reviews.vercel.app/stays/bagh-bahar/reviews |
+
+The difference shows most on a phone.
+
 <table>
   <tr>
     <td width="76%"><img src="docs/screenshots/desktop-light.png" alt="Desktop, light theme"></td>

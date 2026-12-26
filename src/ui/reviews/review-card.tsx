@@ -1,20 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReviewDto } from "@/application/reviews/review-dto";
 import { RATING_CRITERIA } from "@/domain/reviews/review";
 import { formatDate, formatRating, toPersianDigits } from "@/lib/format";
 import { CheckCircleIcon } from "@/ui/common/icons";
 import { Stars } from "@/ui/common/stars";
 import { Avatar } from "./avatar";
-import { HostReply } from "./host-reply";
+import { CollapsibleHostReply, HostReply } from "./host-reply";
 import { CRITERION_LABELS } from "./labels";
 import { PhotoGallery } from "./photo-gallery";
 import { ReviewActions } from "./review-actions";
 
-export function ReviewCard({ review }: { review: ReviewDto }) {
+interface ReviewCardProps {
+  review: ReviewDto;
+  // Under the host-reply filter: two lines of the review, no tags or photos, so several replies fit on screen.
+  compact?: boolean;
+}
+
+export function ReviewCard({ review, compact = false }: ReviewCardProps) {
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [clipped, setClipped] = useState(false);
+  const bodyRef = useRef<HTMLParagraphElement>(null);
   const detailsId = `${review.id}-details`;
+  const bodyId = `${review.id}-body`;
+  const replyId = `${review.id}-reply`;
+  const collapsed = compact && !expanded;
+
+  // "ادامه" is offered only when two lines really cut the text, which depends on the screen width.
+  useEffect(() => {
+    const body = bodyRef.current;
+    if (!body || !collapsed) return;
+    const observer = new ResizeObserver(() => setClipped(body.scrollHeight > body.clientHeight + 1));
+    observer.observe(body);
+    return () => observer.disconnect();
+  }, [collapsed]);
 
   return (
     <article
@@ -50,9 +71,26 @@ export function ReviewCard({ review }: { review: ReviewDto }) {
         </div>
       </header>
 
-      <p className="mt-4 text-[15px] leading-8">{review.body}</p>
+      <p
+        ref={bodyRef}
+        id={bodyId}
+        className={`mt-4 text-[15px] leading-8 ${collapsed ? "line-clamp-2" : ""}`}
+      >
+        {review.body}
+      </p>
+      {collapsed && clipped && (
+        <button
+          type="button"
+          aria-expanded="false"
+          aria-controls={bodyId}
+          onClick={() => setExpanded(true)}
+          className="mt-1 text-[13px] font-semibold underline decoration-line underline-offset-4 hover:decoration-ink"
+        >
+          ادامه
+        </button>
+      )}
 
-      {review.tags.length > 0 && (
+      {!collapsed && review.tags.length > 0 && (
         <ul aria-label="برچسب‌ها" className="mt-4 flex flex-wrap gap-2">
           {review.tags.map((tag) => (
             <li key={tag} className="rounded-full bg-surface-2 px-3 py-1 text-xs text-muted">
@@ -62,9 +100,16 @@ export function ReviewCard({ review }: { review: ReviewDto }) {
         </ul>
       )}
 
-      {review.photos.length > 0 && <PhotoGallery photos={review.photos} author={review.author.name} />}
+      {!collapsed && review.photos.length > 0 && <PhotoGallery photos={review.photos} author={review.author.name} />}
 
-      {review.hostReply && <HostReply body={review.hostReply.body} createdAt={review.hostReply.createdAt} />}
+      {/* Replies are always open under the host-reply filter; elsewhere they start collapsed
+          so the reviews themselves stay easy to scan. */}
+      {review.hostReply &&
+        (compact ? (
+          <HostReply body={review.hostReply.body} createdAt={review.hostReply.createdAt} />
+        ) : (
+          <CollapsibleHostReply id={replyId} body={review.hostReply.body} createdAt={review.hostReply.createdAt} />
+        ))}
 
       <ReviewActions
         reviewId={review.id}

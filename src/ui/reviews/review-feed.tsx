@@ -51,7 +51,7 @@ export function ReviewFeed({ stayId, filter, sort, initialPage, nextPageSize }: 
     <>
       <div className="mt-5 space-y-4 lg:mt-0">
         {items.map((review) => (
-          <ReviewCard key={review.id} review={review} />
+          <ReviewCard key={review.id} review={review} compact={filter === "host-reply"} />
         ))}
       </div>
 

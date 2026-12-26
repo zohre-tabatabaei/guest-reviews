@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { Vazirmatn } from "next/font/google";
 import { SiteHeader } from "@/ui/header/site-header";
 import { ToastProvider } from "@/ui/common/toast";
@@ -29,12 +30,15 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!==
 // dialog, which looks like an error frame to someone using touch.
 const inputScript = `(function(){var d=document.documentElement;d.setAttribute("data-input","keyboard");addEventListener("keydown",function(e){if(!e.metaKey&&!e.ctrlKey&&!e.altKey)d.setAttribute("data-input","keyboard")},true);addEventListener("pointerdown",function(){d.setAttribute("data-input","pointer")},true)})()`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // The CSP only lets scripts with this request's nonce run (see src/proxy.ts).
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     <html lang="fa" dir="rtl" data-theme="light" className={vazirmatn.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script dangerouslySetInnerHTML={{ __html: inputScript }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: inputScript }} />
       </head>
       <body className="min-h-dvh font-sans antialiased">
         <ToastProvider>

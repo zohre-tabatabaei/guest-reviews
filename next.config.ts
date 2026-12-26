@@ -1,25 +1,8 @@
 import type { NextConfig } from "next";
 
-const isDev = process.env.NODE_ENV === "development";
-
-// Partial Prerendering serves a static shell, and Next.js cannot add a per-request nonce to it, so
-// inline scripts are allowed by 'unsafe-inline' (the setup the Next.js CSP guide gives for this
-// case). Scripts from any other site, plugins, framing and foreign form targets are still blocked.
-const contentSecurityPolicy = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self'",
-  "connect-src 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-].join("; ");
-
+// The Content-Security-Policy is set per request in src/proxy.ts, because it carries a new nonce
+// each time. The headers below are the same for every response.
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -38,8 +21,6 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   // Do not announce the framework in every response.
   poweredByHeader: false,
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {

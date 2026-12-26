@@ -13,8 +13,10 @@ export function proxy(request: NextRequest) {
 
   const [, stayId, , ...segments] = pathname.split("/").filter(Boolean);
   const current = parseReviewPath(segments) ?? { filter: "all", sort: "helpful" };
+  // The id is used as it came in, still encoded: decoding could fail on a malformed address, and
+  // an encoded "/" must stay encoded so the redirect cannot leave this path.
   const target = reviewsHref(
-    decodeURIComponent(stayId),
+    stayId,
     isReviewFilter(filter) ? filter : current.filter,
     isReviewSort(sort) ? sort : current.sort,
   );

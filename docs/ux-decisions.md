@@ -88,8 +88,18 @@ This page lists what `main` changes compared with the design, and the main techn
 
 **Decision:** each view has exactly one readable address that can be shared, survives a refresh and works with the back button. The page reads its state only from the path, so the server renders it completely.
 
+### Security
+
+**Votes:** a visitor gets a random id in an `HttpOnly` cookie, and the server counts one "helpful" vote per visitor per review. Each network address may vote 30 times a minute.
+
+**Requests from other sites:** the voting API accepts only JSON sent from this same site, which blocks forms on other sites (CSRF).
+
+**Headers:** a Content-Security-Policy allows scripts, styles, fonts and images only from this site and blocks framing; `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy` are set, and `X-Powered-By` is turned off.
+
+**Limits of this demo:** without accounts, clearing the cookie allows another vote, and the vote records and limits are kept in memory per server instance. A real deployment would tie votes to signed-in users and keep them in a database. Inline scripts are allowed by `'unsafe-inline'`, because Partial Prerendering cannot carry a per-request nonce.
+
 ### Also
 
 - **Server first:** the summary and the first ten reviews are rendered on the server; JavaScript is only needed for "show more", the "helpful" vote, menus and the photo viewer.
 - **Optimistic "helpful":** the count changes at once and is corrected if the request fails.
-- **Tests and CI:** 45 tests cover the rules, the use cases and address parsing. Every push to `main` runs lint, type checks, tests and a production build on GitHub Actions.
+- **Tests and CI:** 54 tests cover the rules, the use cases, address parsing and the request checks. Every push to `main` runs lint, type checks, tests and a production build on GitHub Actions.

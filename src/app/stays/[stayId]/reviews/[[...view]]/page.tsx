@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { FIRST_PAGE_SIZE, NEXT_PAGE_SIZE } from "@/application/reviews/list-reviews";
 import { parseReviewPath, type ReviewView } from "@/application/reviews/parse-query";
 import type { Stay } from "@/domain/stays/stay";
@@ -11,7 +10,6 @@ import { PromoBanner } from "@/ui/reviews/promo-banner";
 import { RatingSummaryCard } from "@/ui/reviews/rating-summary-card";
 import { ReviewFeed } from "@/ui/reviews/review-feed";
 import { ReviewToolbar } from "@/ui/reviews/review-toolbar";
-import { ReviewsSkeleton } from "@/ui/reviews/reviews-skeleton";
 
 type Props = PageProps<"/stays/[stayId]/reviews/[[...view]]">;
 
@@ -21,8 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ReviewsPage({ params }: Props) {
-  // The address and the stay are checked before the streamed part. Once streaming has started the
-  // 200 status is already sent, so a notFound() inside <Suspense> would show the page but not a 404.
+  // The address and the stay are checked first, so a wrong address gets a real 404 status.
   const { stayId, view: segments } = await params;
   const view = parseReviewPath(segments);
   if (!view) notFound();
@@ -31,9 +28,10 @@ export default async function ReviewsPage({ params }: Props) {
 
   return (
     <main className="mx-auto max-w-328 px-4 pt-6 pb-20 sm:px-6 lg:px-8 lg:pt-10">
-      <Suspense fallback={<ReviewsSkeleton />}>
-        <ReviewsContent stay={stay} view={view} />
-      </Suspense>
+      {/* No <Suspense> here: each filter tab is a new address, so a skeleton would replace the list on
+          every change, the page would get shorter and jump up. Without it the old list stays until the
+          new one is ready. The data comes from memory, so the wait is short. */}
+      <ReviewsContent stay={stay} view={view} />
     </main>
   );
 }

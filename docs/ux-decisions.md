@@ -14,7 +14,7 @@ This page lists what `main` changes compared with the design, and the main techn
 
 **Change:** each review is a white card with a thin border and its own spacing.
 
-**Decision:** a card gives each review a clear boundary, so the list reads as separate, ordered units instead of scattered text.
+**Decision:** a card gives each review a clear boundary, so the list reads as separate, ordered units instead of scattered text that clutters the reader's mind.
 
 ---
 

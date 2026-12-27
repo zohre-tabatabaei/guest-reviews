@@ -135,7 +135,7 @@ This page lists what `main` changes compared with the design, and the main techn
 | --- | --- | --- | --- |
 | Unit | Vitest | most of 59 | Score rules, filters and sorting, the rating summary, address parsing, the rate limiter, the CSP, Persian number and date formatting |
 | Integration | Vitest | part of 59 | Use cases running against the real in-memory repository (not mocks), request checks on a real `NextRequest`, and the sample data against the domain rules |
-| End-to-end | Playwright | 10 | The production build in Chromium, desktop and phone: filters and addresses, sorting, old links, "show more", voting, the photo viewer, the menu, no sideways scrolling, and no console errors |
+| End-to-end | Playwright | 11 | The production build in Chromium, desktop and phone: filters and addresses, sorting, old links, "show more", voting, the photo viewer, the menu, no sideways scrolling, no console errors, and a 404 status for a wrong address |
 
 **Approach:** most tests sit on the rules and use cases, where the logic lives; they run in about a second without a browser. A few end-to-end tests then check that the whole page works for a user. They find elements by role and accessible name (`getByRole("button", { name: "باز کردن منو" })`), not by CSS classes, so they also check accessibility and do not break when the styling changes.
 

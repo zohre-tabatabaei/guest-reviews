@@ -65,7 +65,7 @@ async function ReviewsContent({ stay, view }: { stay: Stay; view: ReviewView }) 
 
       <section aria-label="دیدگاه‌ها" className="min-w-0 lg:row-span-2 lg:grid lg:grid-rows-subgrid">
         <div className="mb-5 lg:mb-0 lg:self-end">
-          <ReviewToolbar stayId={stayId} filter={filter} sort={sort} />
+          <ReviewToolbar stayId={stayId} filter={filter} sort={sort} total={firstPage.total} />
         </div>
         <div className="min-w-0">
           {firstPage.total === 0 ? (

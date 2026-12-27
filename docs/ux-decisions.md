@@ -4,6 +4,8 @@
 
 This page lists what `main` changes compared with the design, and the main technical decisions behind it. The [`design-exact`](../../../tree/design-exact) branch keeps the design as given. Each change below is a separate commit.
 
+---
+
 ## Design changes
 
 ### 1. Each review sits in its own card
@@ -14,6 +16,8 @@ This page lists what `main` changes compared with the design, and the main techn
 
 **Decision:** a card gives each review a clear boundary, so the list reads as separate, ordered units instead of scattered text.
 
+---
+
 ### 2. Host replies are collapsed
 
 **Problem:** every reply is open, which roughly doubles the length of the list, while most readers scan the reviews.
@@ -21,6 +25,8 @@ This page lists what `main` changes compared with the design, and the main techn
 **Change:** a reply sits behind a "نمایش پاسخ میزبان" button and opens in place. Under the "host reply" filter, replies are always open, with a darker border, and the review above each one is cut to two lines.
 
 **Decision:** the reviews stay easy to scan and the button still shows that a reply exists; a reader who picks the "host reply" filter sees several replies on one screen, each next to what it answers.
+
+---
 
 ### 3. Ten reviews on first load
 
@@ -30,6 +36,8 @@ This page lists what `main` changes compared with the design, and the main techn
 
 **Decision:** the first view gives a real picture of the stay.
 
+---
+
 ### 4. A language menu instead of a flag
 
 **Problem:** a flag stands for a country, not a language. Persian, Arabic and English are each spoken in several countries, so a single flag leaves readers out on an international platform.
@@ -37,6 +45,8 @@ This page lists what `main` changes compared with the design, and the main techn
 **Change:** a globe with "FA" opens a language menu (فارسی, English, العربية).
 
 **Decision:** the globe is the widely understood sign for "choose a language", and it covers the languages of many countries.
+
+---
 
 ### 5. One accent colour in the side column
 
@@ -46,6 +56,8 @@ This page lists what `main` changes compared with the design, and the main techn
 
 **Decision:** one accent colour makes the side column read as one group, separate from the reviews.
 
+---
+
 ### 6. A compact rating card on phones
 
 **Problem:** the design is desktop only. Stacked on a phone, the rating card and banners take about one and a half screens before the first review.
@@ -53,6 +65,8 @@ This page lists what `main` changes compared with the design, and the main techn
 **Change:** the average sits beside the star bars, the criteria use two columns, and the banner and the ad become two small buttons that open in place.
 
 **Decision:** the rating card still comes first, and the filters are on the first screen.
+
+---
 
 ### 7. Always-available filters on phones
 
@@ -62,6 +76,8 @@ This page lists what `main` changes compared with the design, and the main techn
 
 **Decision:** filters are always one tap away, and the count confirms the result of each filter.
 
+---
+
 ### Also added
 
 - **Helpful messages:** a filter with no reviews shows a message instead of an empty page; if "show more" fails to load, an error message with a retry appears; and a wrong address shows a "not found" page.
@@ -69,6 +85,8 @@ This page lists what `main` changes compared with the design, and the main techn
 - **Readable addresses:** the filter and the order are part of the address, with no query string (`/reviews/verified/newest`), so a filtered list can be shared, survives a refresh, and works with the back button.
 - **Header:** stays at the top while scrolling; on phones the menu slides in from the right.
 - **Accessibility:** every part of the page works with the keyboard alone, without a mouse; screen readers (for blind users) announce whether menus and host replies are open or closed; and animations are turned off when the user has switched on "reduce motion" in the device settings.
+
+---
 
 ## Technical decisions
 
@@ -85,6 +103,8 @@ This page lists what `main` changes compared with the design, and the main techn
 
 **Decision:** moving to a real API means writing one class and changing that one file; no component or rule changes. The rules and use cases are tested on their own, without a browser.
 
+---
+
 ### Clean URLs
 
 **Structure:** the filter and the sort are part of the address: `/reviews`, `/reviews/photos`, `/reviews/newest`, `/reviews/photos/newest`. Defaults are left out, and an unknown name, a written-out default or the wrong order shows the "not found" page.
@@ -92,6 +112,8 @@ This page lists what `main` changes compared with the design, and the main techn
 **Compatibility:** older addresses with `?filter=` or `?sort=` are redirected (308) to the new form in `src/proxy.ts`, so links shared earlier still work.
 
 **Decision:** each view has exactly one readable address that can be shared, survives a refresh and works with the back button. The page reads its state only from the path, so the server renders it completely.
+
+---
 
 ### Security
 
@@ -104,6 +126,8 @@ This page lists what `main` changes compared with the design, and the main techn
 **Other headers:** framing is blocked; `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy` are set, and `X-Powered-By` is turned off.
 
 **Limits of this demo:** without accounts, clearing the cookie allows another vote, and the vote records and limits are kept in memory per server instance. A real deployment would tie votes to signed-in users and keep them in a database. Styles keep `'unsafe-inline'`, because a few components set widths and colours in style attributes; styles cannot run code.
+
+---
 
 ### Testing
 
@@ -118,6 +142,8 @@ This page lists what `main` changes compared with the design, and the main techn
 **CI:** every push to `main` and every pull request runs lint, type checks, the Vitest tests and a production build in one job, and the Playwright tests in a second job. A failing end-to-end run keeps its HTML report.
 
 **Decision:** the end-to-end tests run against a production build, the way the site is served, not against the dev server. They already found one real issue: the header prefetched pages this sample does not have, which logged 404 errors in the console; those links no longer prefetch.
+
+---
 
 ### Also
 

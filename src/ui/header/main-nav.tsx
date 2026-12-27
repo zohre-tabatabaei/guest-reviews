@@ -27,7 +27,7 @@ export function MainNav() {
                   <ul>
                     {item.children!.map((child) => (
                       <li key={child.href}>
-                        <Link href={child.href} onClick={close} className={dropdownItemClass}>
+                        <Link href={child.href} prefetch={false} onClick={close} className={dropdownItemClass}>
                           {child.label}
                         </Link>
                       </li>
@@ -36,7 +36,7 @@ export function MainNav() {
                 )}
               </Dropdown>
             ) : (
-              <Link href={item.href!} className={itemClass}>
+              <Link href={item.href!} prefetch={false} className={itemClass}>
                 {item.label}
               </Link>
             )}

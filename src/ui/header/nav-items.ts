@@ -1,3 +1,5 @@
+// Only the reviews page exists in this sample, so the header links set prefetch={false}:
+// prefetching a page that does not exist would log a 404 in the console for every link.
 export interface NavItem {
   label: string;
   href?: string;

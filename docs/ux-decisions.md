@@ -6,9 +6,9 @@ This page lists what `main` changes compared with the design, and the main techn
 
 ---
 
-## Design changes
+### Design changes
 
-### 1. Each review sits in its own card
+#### 1. Each review sits in its own card
 
 **Problem:** reviews are separated only by thin lines. In a longer list the space inside a review is close to the space between two reviews, so text, photos, reply and actions run together.
 
@@ -18,7 +18,7 @@ This page lists what `main` changes compared with the design, and the main techn
 
 ---
 
-### 2. Host replies are collapsed
+#### 2. Host replies are collapsed
 
 **Problem:** every reply is open, which roughly doubles the length of the list, while most readers scan the reviews.
 
@@ -28,7 +28,7 @@ This page lists what `main` changes compared with the design, and the main techn
 
 ---
 
-### 3. Ten reviews on first load
+#### 3. Ten reviews on first load
 
 **Problem:** three reviews are too few to judge a stay, so almost every visitor has to click "show more" straight away.
 
@@ -38,7 +38,7 @@ This page lists what `main` changes compared with the design, and the main techn
 
 ---
 
-### 4. A language menu instead of a flag
+#### 4. A language menu instead of a flag
 
 **Problem:** a flag stands for a country, not a language. Persian, Arabic and English are each spoken in several countries, so a single flag leaves readers out on an international platform.
 
@@ -48,7 +48,7 @@ This page lists what `main` changes compared with the design, and the main techn
 
 ---
 
-### 5. One accent colour in the side column
+#### 5. One accent colour in the side column
 
 **Problem:** the red button reads as a warning rather than an invitation and competes with the gold stars; the empty grey ad box looks unfinished.
 
@@ -58,7 +58,7 @@ This page lists what `main` changes compared with the design, and the main techn
 
 ---
 
-### 6. A compact rating card on phones
+#### 6. A compact rating card on phones
 
 **Problem:** the design is desktop only. Stacked on a phone, the rating card and banners take about one and a half screens before the first review.
 
@@ -68,7 +68,7 @@ This page lists what `main` changes compared with the design, and the main techn
 
 ---
 
-### 7. Always-available filters on phones
+#### 7. Always-available filters on phones
 
 **Problem:** on a phone, the filters are left far behind once the reader scrolls into the reviews.
 
@@ -78,7 +78,7 @@ This page lists what `main` changes compared with the design, and the main techn
 
 ---
 
-### Also added
+#### Also added
 
 - **Helpful messages:** a filter with no reviews shows a message instead of an empty page; if "show more" fails to load, an error message with a retry appears; and a wrong address shows a "not found" page.
 - **Photo viewer:** a review photo opens large, with next/previous buttons and arrow keys.
@@ -88,9 +88,9 @@ This page lists what `main` changes compared with the design, and the main techn
 
 ---
 
-## Technical decisions
+### Technical decisions
 
-### Clean Architecture
+#### Clean Architecture
 
 **Structure:** the code is split into four layers:
 
@@ -105,7 +105,7 @@ This page lists what `main` changes compared with the design, and the main techn
 
 ---
 
-### Clean URLs
+#### Clean URLs
 
 **Structure:** the filter and the sort are part of the address: `/reviews`, `/reviews/photos`, `/reviews/newest`, `/reviews/photos/newest`. Defaults are left out, and an unknown name, a written-out default or the wrong order shows the "not found" page.
 
@@ -115,7 +115,7 @@ This page lists what `main` changes compared with the design, and the main techn
 
 ---
 
-### Security
+#### Security
 
 **Votes:** a visitor gets a random id in an `HttpOnly` cookie, and the server counts one "helpful" vote per visitor per review. Each network address may vote 30 times a minute.
 
@@ -129,7 +129,7 @@ This page lists what `main` changes compared with the design, and the main techn
 
 ---
 
-### Testing
+#### Testing
 
 | Level | Tool | Tests | What they cover |
 | --- | --- | --- | --- |
@@ -145,7 +145,7 @@ This page lists what `main` changes compared with the design, and the main techn
 
 ---
 
-### Also
+#### Also
 
 - **Server first:** the summary and the first ten reviews are rendered on the server; JavaScript is only needed for "show more", the "helpful" vote, menus and the photo viewer.
 - **Optimistic "helpful":** the count changes at once and is corrected if the request fails.

@@ -16,7 +16,7 @@ This page lists what `main` changes compared with the design, and the main techn
 
 ### 2. Host replies are collapsed
 
-**Problem:** every reply is open, which roughly doubles the length of the list, while most readers scan the reviews, not the replies.
+**Problem:** every reply is open, which roughly doubles the length of the list, while most readers scan the reviews.
 
 **Change:** a reply sits behind a "نمایش پاسخ میزبان" button and opens in place. Under the "host reply" filter, replies are always open, with a darker border, and the review above each one is cut to two lines.
 
@@ -26,7 +26,7 @@ This page lists what `main` changes compared with the design, and the main techn
 
 **Problem:** three reviews are too few to judge a stay, so almost every visitor has to click "show more" straight away.
 
-**Change:** ten reviews first, then six per "show more".
+**Change:** ten reviews first, then the next ones with each "show more".
 
 **Decision:** the first view gives a real picture of the stay.
 
@@ -34,9 +34,9 @@ This page lists what `main` changes compared with the design, and the main techn
 
 **Problem:** a flag stands for a country, not a language. Persian, Arabic and English are each spoken in several countries, so a single flag leaves readers out on an international platform.
 
-**Change:** a globe with "FA" opens a language menu (فارسی, English, العربية). The points coin moves next to the sign-in links.
+**Change:** a globe with "FA" opens a language menu (فارسی, English, العربية).
 
-**Decision:** the globe is the widely understood sign for "language", and the header splits into account items and display settings.
+**Decision:** the globe is the widely understood sign for "choose a language", and it covers the languages of many countries.
 
 ### 5. One accent colour in the side column
 
@@ -64,17 +64,22 @@ This page lists what `main` changes compared with the design, and the main techn
 
 ### Also added
 
-- **States:** a message when a filter has no results, an inline message if "show more" fails, and a "not found" page.
+- **Helpful messages:** a filter with no reviews shows a message instead of an empty page; if "show more" fails to load, an error message with a retry appears; and a wrong address shows a "not found" page.
 - **Photo viewer:** a review photo opens large, with next/previous buttons and arrow keys.
 - **Readable addresses:** the filter and the order are part of the address, with no query string (`/reviews/verified/newest`), so a filtered list can be shared, survives a refresh, and works with the back button.
 - **Header:** stays at the top while scrolling; on phones the menu slides in from the right.
-- **Accessibility:** full keyboard use, open/closed state announced, and no motion when the system asks for reduced motion.
+- **Accessibility:** every part of the page works with the keyboard alone, without a mouse; screen readers (for blind users) announce whether menus and host replies are open or closed; and animations are turned off when the user has switched on "reduce motion" in the device settings.
 
 ## Technical decisions
 
 ### Clean Architecture
 
-**Structure:** the code is split into four layers. `domain` holds the entities and rules (score, filters, sorting) with no framework imports; `application` holds the use cases (list reviews, rating summary, "helpful" vote); `infrastructure` holds the data source; `app` and `ui` hold the Next.js routes and components.
+**Structure:** the code is split into four layers:
+
+- **`domain`:** the entities and rules (score, filters, sorting), with no framework imports.
+- **`application`:** the use cases (list reviews, rating summary, "helpful" vote).
+- **`infrastructure`:** the data source.
+- **`app` and `ui`:** the Next.js routes and components.
 
 **Rule:** dependencies point inwards only. The pages call use cases, and the use cases work through a repository interface defined in `domain`. The sample data sits behind that interface and is wired up in a single file, `src/infrastructure/container.ts`.
 

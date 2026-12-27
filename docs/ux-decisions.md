@@ -147,5 +147,5 @@ This page lists what `main` changes compared with the design, and the main techn
 
 #### Also
 
-- **Server first:** the summary and the first ten reviews are rendered on the server; JavaScript is only needed for "show more", the "helpful" vote, menus and the photo viewer.
-- **Optimistic "helpful":** the count changes at once and is corrected if the request fails.
+- **Page built on the server:** the rating card and the first ten reviews are prepared on the server and reach the browser complete, so the page shows quickly and search engines can read the text. JavaScript is only needed for the parts that work on a click: "show more", the "helpful" button, the menus and the photo viewer.
+- **Instant response on "helpful":** on a click the count goes up by one at once, without waiting for the server. If saving the vote on the server fails, the count goes back to its previous value.

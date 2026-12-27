@@ -100,8 +100,21 @@ This page lists what `main` changes compared with the design, and the main techn
 
 **Limits of this demo:** without accounts, clearing the cookie allows another vote, and the vote records and limits are kept in memory per server instance. A real deployment would tie votes to signed-in users and keep them in a database. Styles keep `'unsafe-inline'`, because a few components set widths and colours in style attributes; styles cannot run code.
 
+### Testing
+
+| Level | Tool | Tests | What they cover |
+| --- | --- | --- | --- |
+| Unit | Vitest | most of 59 | Score rules, filters and sorting, the rating summary, address parsing, the rate limiter, the CSP, Persian number and date formatting |
+| Integration | Vitest | part of 59 | Use cases running against the real in-memory repository (not mocks), request checks on a real `NextRequest`, and the sample data against the domain rules |
+| End-to-end | Playwright | 10 | The production build in Chromium, desktop and phone: filters and addresses, sorting, old links, "show more", voting, the photo viewer, the menu, no sideways scrolling, and no console errors |
+
+**Approach:** most tests sit on the rules and use cases, where the logic lives; they run in about a second without a browser. A few end-to-end tests then check that the whole page works for a user. They find elements by role and accessible name (`getByRole("button", { name: "باز کردن منو" })`), not by CSS classes, so they also check accessibility and do not break when the styling changes.
+
+**CI:** every push to `main` and every pull request runs lint, type checks, the Vitest tests and a production build in one job, and the Playwright tests in a second job. A failing end-to-end run keeps its HTML report.
+
+**Decision:** the end-to-end tests run against a production build, the way the site is served, not against the dev server. They already found one real issue: the header prefetched pages this sample does not have, which logged 404 errors in the console; those links no longer prefetch.
+
 ### Also
 
 - **Server first:** the summary and the first ten reviews are rendered on the server; JavaScript is only needed for "show more", the "helpful" vote, menus and the photo viewer.
 - **Optimistic "helpful":** the count changes at once and is corrected if the request fails.
-- **Tests and CI:** 59 unit and integration tests (Vitest) cover the rules, the use cases, address parsing and the request checks. 10 end-to-end tests (Playwright) use the production build in a real browser, on desktop and on a phone: filters, sorting, old links, "show more", voting, the photo viewer, the menu, and no console errors. Every push to `main` runs all of them on GitHub Actions.

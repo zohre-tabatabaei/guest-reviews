@@ -11,8 +11,9 @@ const vazirmatn = Vazirmatn({
 });
 
 export const metadata: Metadata = {
-  title: { default: "دیدگاه مهمانان", template: "%s" },
-  description: "تجربه و دیدگاه مهمانان اقامتگاه‌ها",
+  // Each branch names its version, so a shared link shows which one it opens.
+  title: { default: "دیدگاه مهمانان · طرح اصلی", template: "%s · طرح اصلی" },
+  description: "نسخه طرح اصلی: پیاده‌سازی دقیق طرح، بدون تغییر",
 };
 
 export const viewport: Viewport = {

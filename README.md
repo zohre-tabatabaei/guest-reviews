@@ -46,12 +46,13 @@ pnpm dev          # http://localhost:4320
 
 | Command | What it does |
 | --- | --- |
-| `pnpm test` | Unit tests for the domain and use cases (Vitest) |
+| `pnpm test` | Unit and integration tests for the domain, use cases and request checks (Vitest) |
+| `pnpm test:e2e` | End-to-end tests in a real browser, desktop and phone (Playwright). Builds the site and serves it on port 4340 |
 | `pnpm typecheck` | Generates route types and runs `tsc` |
 | `pnpm lint` | ESLint with the Next.js rules |
 | `pnpm build` | Production build |
 
-The same four checks run on GitHub Actions for every push to `main` and every pull request ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
+All of these run on GitHub Actions for every push to `main` and every pull request ([.github/workflows/ci.yml](.github/workflows/ci.yml)); the end-to-end tests run as a separate job. Before the first local run of `pnpm test:e2e`, install the browser once with `pnpm exec playwright install chromium`.
 
 ### Testing on a phone
 

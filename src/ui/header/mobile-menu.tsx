@@ -52,7 +52,7 @@ export function MobileMenu() {
                       <ul className="mb-1 me-3 border-e border-line">
                         {item.children.map((child) => (
                           <li key={child.href}>
-                            <Link href={child.href} onClick={close} className="block rounded-lg px-4 py-2.5 text-sm text-muted hover:bg-surface-2 hover:text-ink">
+                            <Link href={child.href} prefetch={false} onClick={close} className="block rounded-lg px-4 py-2.5 text-sm text-muted hover:bg-surface-2 hover:text-ink">
                               {child.label}
                             </Link>
                           </li>
@@ -60,7 +60,7 @@ export function MobileMenu() {
                       </ul>
                     </details>
                   ) : (
-                    <Link href={item.href!} onClick={close} className="block rounded-lg px-3 py-3 hover:bg-surface-2">
+                    <Link href={item.href!} prefetch={false} onClick={close} className="block rounded-lg px-3 py-3 hover:bg-surface-2">
                       {item.label}
                     </Link>
                   )}

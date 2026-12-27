@@ -104,4 +104,4 @@ This page lists what `main` changes compared with the design, and the main techn
 
 - **Server first:** the summary and the first ten reviews are rendered on the server; JavaScript is only needed for "show more", the "helpful" vote, menus and the photo viewer.
 - **Optimistic "helpful":** the count changes at once and is corrected if the request fails.
-- **Tests and CI:** 58 tests cover the rules, the use cases, address parsing and the request checks. Every push to `main` runs lint, type checks, tests and a production build on GitHub Actions.
+- **Tests and CI:** 59 unit and integration tests (Vitest) cover the rules, the use cases, address parsing and the request checks. 10 end-to-end tests (Playwright) use the production build in a real browser, on desktop and on a phone: filters, sorting, old links, "show more", voting, the photo viewer, the menu, and no console errors. Every push to `main` runs all of them on GitHub Actions.

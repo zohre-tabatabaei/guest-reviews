@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { FIRST_PAGE_SIZE, NEXT_PAGE_SIZE } from "@/application/reviews/list-reviews";
-import { parseReviewPath } from "@/application/reviews/parse-query";
+import { parseReviewPath, type ReviewView } from "@/application/reviews/parse-query";
+import type { Stay } from "@/domain/stays/stay";
 import { useCases } from "@/infrastructure/container";
 import { AdSlot } from "@/ui/reviews/ad-slot";
 import { EmptyState } from "@/ui/reviews/empty-state";
@@ -19,24 +20,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: stay ? `دیدگاه مهمانان ${stay.name}` : "اقامتگاه پیدا نشد" };
 }
 
-export default function ReviewsPage({ params }: Props) {
+export default async function ReviewsPage({ params }: Props) {
+  // The address and the stay are checked before the streamed part. Once streaming has started the
+  // 200 status is already sent, so a notFound() inside <Suspense> would show the page but not a 404.
+  const { stayId, view: segments } = await params;
+  const view = parseReviewPath(segments);
+  if (!view) notFound();
+  const stay = await useCases.getStay.execute(stayId);
+  if (!stay) notFound();
+
   return (
     <main className="mx-auto max-w-328 px-4 pt-6 pb-20 sm:px-6 lg:px-8 lg:pt-10">
       <Suspense fallback={<ReviewsSkeleton />}>
-        <ReviewsContent params={params} />
+        <ReviewsContent stay={stay} view={view} />
       </Suspense>
     </main>
   );
 }
 
-async function ReviewsContent({ params }: Pick<Props, "params">) {
-  const { stayId, view: segments } = await params;
-  const view = parseReviewPath(segments);
-  if (!view) notFound();
+async function ReviewsContent({ stay, view }: { stay: Stay; view: ReviewView }) {
+  const stayId = stay.id;
   const { filter, sort } = view;
-
-  const stay = await useCases.getStay.execute(stayId);
-  if (!stay) notFound();
 
   const [summary, firstPage] = await Promise.all([
     useCases.getRatingSummary.execute(stayId),

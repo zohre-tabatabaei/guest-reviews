@@ -40,6 +40,14 @@ test("sorting by newest puts the newest review first", async ({ page }) => {
   }).toPass();
 });
 
+test("a wrong address shows the not-found page with a 404 status", async ({ page }) => {
+  for (const address of [`${REVIEWS}/nope`, `${REVIEWS}/helpful`, "/stays/unknown/reviews"]) {
+    const response = await page.goto(address);
+    expect(response?.status(), address).toBe(404);
+    await expect(page.getByText("پیدا نشد").first()).toBeVisible();
+  }
+});
+
 test("old ?filter= and ?sort= links are redirected to the clean address", async ({ page }) => {
   await page.goto(`${REVIEWS}?filter=verified&sort=lowest`);
   await expect(page).toHaveURL(`${REVIEWS}/verified/lowest`);

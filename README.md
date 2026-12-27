@@ -37,7 +37,7 @@ Desktop at 1280px and a phone at 390px, in the light and dark themes.
 
 ## Running it
 
-Requires Node.js 20.9+ and pnpm.
+Requires Node.js 22.12+ (CI uses 24) and pnpm.
 
 ```bash
 pnpm install
@@ -91,7 +91,7 @@ Technical decisions:
 
 - **Overall rating is derived, not stored.** It is the mean of the four criteria, so it cannot disagree with them.
 - **Every sort falls back to "newest".** Ties never swap places between requests, so paging does not repeat or skip reviews.
-- **Unknown query values fall back to defaults** instead of returning an error page.
+- **The reviews API falls back to defaults for unknown query values** instead of returning an error. The page address is strict: an unknown filter or sort there shows the "not found" page with a 404 status.
 - **Sample data keeps the design's averages** with 15 reviews (4.6 overall; criteria 4.8/4.7/4.5/4.4), and a test keeps it that way.
 - **No UI library.** The few interactive pieces (menus, drawer, lightbox, toast) are small, and native `<dialog>` handles focus and Escape.
 
